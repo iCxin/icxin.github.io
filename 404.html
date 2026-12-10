@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>这里啥也没有哦🙂‍↔️</title>
+  <meta name="description" content="什么都没有~">
+  <meta name="author" content="Cxin Liu">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.png?v=7" type="image/png" sizes="42x42">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+  <link rel="manifest" href="/site.webmanifest?v=5">
+  <link rel="stylesheet" href="/styles.css?v=20">
+</head>
+<body>
+  <main>
+    <article>
+      <h1 class="title" data-animate style="--stagger: 0">这里啥也没有哦🙂‍↔️<span class="spark">✦</span></h1>
+
+      <div class="lost-art" data-animate style="--stagger: 1">
+        <span class="lost-code" aria-hidden="true">404</span>
+        <img class="lost-img" src="/404-art.webp" alt="" width="640" height="640">
+      </div>
+
+      <p class="lost-hint" data-animate style="--stagger: 2">你要找的页面还没写....嘟嘟嘟嘟</p>
+
+      <div class="send-wrap" data-animate style="--stagger: 3">
+        <a class="send" href="/">回到主页 ✦</a>
+      </div>
+
+      <p class="req-id">Request ID: {{EO_REQ_ID}}</p>
+    </article>
+  </main>
+
+  <footer>
+    <div data-animate style="--stagger: 4">
+      <a class="footer-sign art-text" href="/" aria-label="Cxin Liu · cin.xin"><img class="art-svg" src="/cxin-sign.svg" alt="@Cxin"></a>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      // iOS Safari 会忽略 viewport 的 user-scalable=no，这里拦掉双指缩放手势
+      ["gesturestart", "gesturechange", "gestureend"].forEach(function (type) {
+        document.addEventListener(type, function (event) {
+          event.preventDefault();
+        }, { passive: false });
+      });
+
+      // 直接打开 /404.html 时没有 EdgeOne 注入请求 ID，别把占位符摆在页面上
+      const req = document.querySelector(".req-id");
+      if (req && req.textContent.indexOf("{{") !== -1) req.hidden = true;
+    })();
+  </script>
+</body>
+</html>

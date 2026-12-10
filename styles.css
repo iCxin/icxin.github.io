@@ -1,0 +1,581 @@
+    :root {
+      --bg: #ffffff;
+      --fg: #3a3a3a;
+      --muted: #8d8d8d;
+      --line: #e8e8e8;
+      --link-line: #bbbbbb;
+      --link-line-hover: #646464;
+      --selection: #ededed;
+      --footer-h: 48px;
+      --name-a: #1d4ed8;
+      --name-b: #0f766e;
+      --name-c: #b45309;
+      --name-glow: rgba(29, 78, 216, .20);
+      --name-glow-hover: rgba(29, 78, 216, .32);
+      --font-serif: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Roboto, Arial, sans-serif;
+      /* 字形已固化为 SVG 轮廓，这条字体栈仅作设计记录保留 */
+      --font-script: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Roboto, Arial, sans-serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --fg: #e5e5e5;
+        --muted: #707070;
+        --line: #2e2e2e;
+        --link-line: #505050;
+        --link-line-hover: #a0a0a0;
+        --selection: #ffffff14;
+        --name-a: #7aa2ff;
+        --name-b: #5eead4;
+        --name-c: #fbbf24;
+        --name-glow: rgba(96, 165, 250, .22);
+        --name-glow-hover: rgba(96, 165, 250, .36);
+        color-scheme: dark;
+      }
+
+    }
+
+    *, ::before, ::after {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html {
+      min-height: 100%;
+      overflow-x: hidden;
+      touch-action: pan-x pan-y;
+      -webkit-text-size-adjust: 100%;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27g%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%20color-interpolation-filters%3D%27sRGB%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%274%27%20seed%3D%277%27%20stitchTiles%3D%27stitch%27%20result%3D%27t%27%2F%3E%3CfeColorMatrix%20in%3D%27t%27%20type%3D%27matrix%27%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200.55%200.55%200.55%200%20-0.65%27%20result%3D%27a%27%2F%3E%3CfeComposite%20in%3D%27SourceGraphic%27%20in2%3D%27a%27%20operator%3D%27in%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20fill%3D%27%23000%27%20filter%3D%27url%28%23g%29%27%20opacity%3D%270.085%27%2F%3E%3C%2Fsvg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 28px;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      touch-action: pan-x pan-y;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--selection);
+    }
+
+    main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      /* 上方多留一个页脚高度：页脚占掉了底部空间，差这 48px 才能让内容
+         相对整个视口居中，而不是相对「页脚以上」居中 */
+      --pad-t: clamp(20px, 6.5vh, 88px);
+      padding: var(--pad-t) 24px max(8px, calc(var(--pad-t) - var(--footer-h)));
+    }
+
+    article {
+      width: 100%;
+      max-width: 640px;
+      /* 用 auto 而不是 align-items:center：内容比屏幕高时从顶部开始，不会被裁掉 */
+      margin: auto;
+      text-align: center;
+    }
+
+    .hero-art {
+      /* 以高度为准：视口变矮时插画收窄，文字与图才放得进一屏 */
+      display: flex;
+      justify-content: center;
+      margin: 0 auto clamp(10px, 2.4vh, 26px);
+    }
+
+    .hero-art img {
+      display: block;
+      height: clamp(52px, 26vh, 278px);
+      width: auto;
+      max-width: 100%;
+    }
+
+    .name-wrap {
+      margin: 0 0 clamp(6px, 1.1vh, 12px);
+    }
+
+    .art-text {
+      display: inline-block;
+      line-height: 1;
+      color: var(--name-a);
+    }
+
+    .art-svg {
+      display: block;
+      height: .923em;
+      width: auto;
+    }
+
+    .footer-sign .art-svg {
+      /* 轮廓盒的底边比字体基线低 1px，挪回来，让 @Cxin 与备案号严格同一基线 */
+      transform: translateY(1px);
+    }
+
+    .sig-a { stop-color: var(--name-a); }
+    .sig-b { stop-color: var(--name-b); }
+    .sig-c { stop-color: var(--name-c); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    h1.name {
+      margin: 0 0 0 -.2em;
+      padding: .04em .1em .1em;
+      font-size: 30px;
+      white-space: nowrap;
+      transition: transform .25s ease;
+    }
+
+    .footer-sign {
+      padding: 0;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    @media (hover: hover) {
+      h1.name:hover {
+        transform: translateY(-2px) rotate(-.6deg);
+      }
+    }
+
+    p {
+      margin: 0 0 28px;
+      font-size: 16px;
+      line-height: 28px;
+    }
+
+    .intro {
+      font-size: 17px;
+      line-height: clamp(24px, 3.4vh, 30px);
+      font-weight: 400;
+      margin-bottom: clamp(10px, 3vh, 28px);
+    }
+
+    .group {
+      margin: clamp(12px, 4.6vh, 44px) 0 0;
+    }
+
+    .group-title {
+      margin: 0 0 7px;
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      color: var(--fg);
+    }
+
+    .group-body {
+      margin: 0;
+    }
+
+
+    .label {
+      color: var(--muted);
+    }
+
+    .email-copy {
+      appearance: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
+
+    .email-copy:focus-visible {
+      outline: 2px solid var(--link-line-hover);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .connect-line {
+      margin-top: clamp(2px, .6vh, 8px);
+    }
+
+    .connect-link {
+      font: inherit;
+      color: var(--fg);
+      text-decoration: underline;
+      text-decoration-color: var(--link-line);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: text-decoration-color .16s ease;
+    }
+
+    @media (hover: hover) {
+      .connect-link:hover {
+        text-decoration-color: var(--link-line-hover);
+      }
+    }
+
+    .email-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    /* 绝对定位：提示出现时不撑宽这一行，居中不会被打断 */
+    .copy-hint {
+      position: absolute;
+      top: 0;
+      left: 100%;
+      margin-left: 8px;
+      font-size: 13px;
+      line-height: 28px;
+      color: var(--muted);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .16s ease;
+      pointer-events: none;
+    }
+
+    .copy-hint.show {
+      opacity: 1;
+    }
+
+    footer {
+      flex: 0 0 var(--footer-h);
+      height: var(--footer-h);
+    }
+
+    footer > div {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-content: center;
+      align-items: baseline;
+      column-gap: 16px;
+      width: 100%;
+      max-width: 688px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px 2px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .icp {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: .02em;
+      text-decoration: none;
+      transition: color .16s ease;
+    }
+
+    @media (hover: hover) {
+      .icp:hover {
+        color: var(--fg);
+        text-decoration: underline;
+        text-decoration-color: var(--link-line);
+        text-underline-offset: 3px;
+      }
+    }
+
+    .icp:focus-visible {
+      outline: 2px solid var(--link-line-hover);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .icp-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .icp-hint {
+      position: absolute;
+      top: 0;
+      right: 100%;
+      margin-right: 10px;
+      font-size: 12px;
+      line-height: 20px;
+      color: var(--muted);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .16s ease;
+      pointer-events: none;
+    }
+
+    .icp-hint.show {
+      opacity: 1;
+    }
+
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: rise .7s cubic-bezier(.19, 1, .22, 1) forwards;
+      animation-delay: calc(var(--stagger, 0) * 80ms);
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* 极矮视口（如横放的手机、很扁的窗口）：整体降一档字号，保证一屏放得下 */
+    @media (max-height: 480px) {
+      :root {
+        --footer-h: 40px;
+      }
+
+      h1.name {
+        font-size: 22px;
+      }
+
+      .intro {
+        font-size: 15px;
+        line-height: 22px;
+        margin-bottom: 8px;
+      }
+
+      .group-title {
+        font-size: 16px;
+        line-height: 22px;
+        margin-bottom: 4px;
+      }
+
+      .group-body {
+        font-size: 15px;
+        line-height: 24px;
+      }
+
+      .connect-line {
+        margin-top: 0;
+      }
+
+      .hero-art img {
+        height: clamp(44px, 21vh, 110px);
+      }
+    }
+
+    /* 超矮视口（≤400px）：Connect 多了一行，再压一档行高与插画 */
+    @media (max-height: 400px) {
+      .intro {
+        margin-bottom: 4px;
+      }
+
+      .group-body {
+        line-height: 20px;
+      }
+
+      .hero-art img {
+        height: clamp(40px, 18vh, 100px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-animate] {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+
+      .art-text {
+        animation: none;
+        transition: none;
+      }
+
+      h1.name:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-height: 560px) {
+      main {
+        padding-top: 64px;
+        padding-bottom: calc(64px - var(--footer-h));
+      }
+
+      .group {
+        margin-top: 28px;
+      }
+    }
+    /* 404 / 报错页 */
+    .title {
+      margin: 0 0 clamp(4px, .8vh, 9px);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Roboto, Arial, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: .01em;
+      color: var(--fg);
+    }
+
+    .title .spark {
+      font-size: .42em;
+      vertical-align: .55em;
+      margin-left: .08em;
+    }
+
+    .lost-art {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: clamp(8px, 2vh, 20px) 0 clamp(2px, 1vh, 8px);
+    }
+
+    .lost-code {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Roboto, Arial, sans-serif;
+      font-size: clamp(120px, 38vw, 220px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.04em;
+      color: var(--line);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lost-img {
+      position: relative;
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(100%, 300px);
+      max-height: clamp(180px, 34vh, 300px);
+      object-fit: contain;
+    }
+
+    .lost-hint {
+      margin: 0 0 clamp(10px, 2vh, 18px);
+      font-size: clamp(13px, 3.6vw, 15px);
+      line-height: 24px;
+      color: var(--muted);
+    }
+
+    .send-wrap {
+      margin-top: clamp(6px, 1.4vh, 14px);
+      text-align: center;
+    }
+
+    .send {
+      appearance: none;
+      display: inline-block;
+      margin: 0;
+      padding: 6px 26px;
+      border: 1px solid var(--link-line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--fg);
+      font: inherit;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 28px;
+      text-decoration: none;
+      transition: border-color .16s ease, transform .16s ease;
+    }
+
+    @media (hover: hover) {
+      .send:hover {
+        border-color: var(--link-line-hover);
+        transform: translateY(-1px);
+      }
+    }
+
+    .send:focus-visible {
+      outline: 2px solid var(--link-line-hover);
+      outline-offset: 3px;
+    }
+
+    .req-id {
+      margin: clamp(8px, 1.6vh, 16px) 0 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Roboto, Arial, sans-serif;
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--muted);
+      opacity: .72;
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    @media (max-height: 480px) {
+      .lost-img {
+        max-height: 140px;
+        max-width: 150px;
+      }
+
+      .lost-code {
+        font-size: 100px;
+      }
+    }
+
+    @media (max-height: 400px) {
+      .title {
+        font-size: 18px;
+        line-height: 1.12;
+      }
+
+      .lost-img {
+        max-height: 118px;
+        max-width: 128px;
+      }
+
+      .lost-hint {
+        line-height: 20px;
+        margin-bottom: 6px;
+      }
+
+      .req-id {
+        margin-top: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .send {
+        transition: none;
+      }
+    }
+
+    /* 纹理与可访问性覆盖：必须放在 body 基础规则之后，同权重才生效 */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27g%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%20color-interpolation-filters%3D%27sRGB%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%274%27%20seed%3D%277%27%20stitchTiles%3D%27stitch%27%20result%3D%27t%27%2F%3E%3CfeColorMatrix%20in%3D%27t%27%20type%3D%27matrix%27%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200.55%200.55%200.55%200%20-0.65%27%20result%3D%27a%27%2F%3E%3CfeComposite%20in%3D%27SourceGraphic%27%20in2%3D%27a%27%20operator%3D%27in%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20fill%3D%27%23fff%27%20filter%3D%27url%28%23g%29%27%20opacity%3D%270.13%27%2F%3E%3C%2Fsvg%3E");
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      body {
+        background-image: none;
+      }
+    }
